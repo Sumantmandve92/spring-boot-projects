@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-PgManagementApplication<pg_management>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "management.pg.pg_management.PgManagementApplication",
+            "projectName": "pg_management",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
