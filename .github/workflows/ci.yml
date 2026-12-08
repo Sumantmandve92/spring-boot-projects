@@ -23,7 +23,7 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: pg_management
+          POSTGRES_DB: pgManagementTest
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
         ports:
