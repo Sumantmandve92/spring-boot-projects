@@ -1,40 +1,40 @@
 
-# Workflow display name
 name: Spring Boot CI
 
-# Trigger conditions
 on:
   push:
     branches:
       - main
+    paths:
+      - 'pg_management/**'
+      - '.github/workflows/ci.yml'
 
   pull_request:
     branches:
       - main
+    paths:
+      - 'pg_management/**'
+      - '.github/workflows/ci.yml'
 
-# Jobs executed by this workflow
 jobs:
   build:
-    # GitHub-hosted Linux machine
     runs-on: ubuntu-latest
 
     steps:
-      # Download repository source code
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Install required Java version and cache Maven dependencies
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
           cache: maven
+          cache-dependency-path: pg_management/pom.xml
 
-      # Ensure Maven wrapper is executable on Linux
       - name: Give Maven wrapper permission
-        run: chmod +x mvnw
+        run: chmod +x pg_management/mvnw
 
-      # Clean, compile, test and verify
       - name: Build and run tests
         run: ./mvnw clean verify
+        working-directory: pg_management
