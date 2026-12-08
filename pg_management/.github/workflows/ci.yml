@@ -1,0 +1,41 @@
+
+name: Spring Boot CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'pg_management/**'
+      - '.github/workflows/ci.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'pg_management/**'
+      - '.github/workflows/ci.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: pg_management/pom.xml
+
+      - name: Give Maven wrapper permission
+        run: chmod +x mvnw
+        working-directory: pg_management
+
+      - name: Build and run tests
+        run: ./mvnw clean verify
+        working-directory: pg_management
